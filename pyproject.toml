@@ -1,0 +1,31 @@
+[project]
+name = "csv-helper"
+version = "0.3.1"
+description = "A simple library and CLI for working with CSV data"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "winter-again", email = "63322884+winter-again@users.noreply.github.com" }]
+dependencies = [
+    "numpy>=2.2.6",
+    "polars>=1.30.0",
+    "typer>=0.15.4",
+]
+
+[project.scripts]
+csv-helper = "csv_helper.cli:app"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.3",
+    "nox>=2025.5.1",
+    "pytest>=8.3.5",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.7.19,<0.8.0"]
+build-backend = "uv_build"
+
+[tool.basedpyright]
+include = ["src"]
